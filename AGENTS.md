@@ -6,8 +6,9 @@
 2. Bump `version` in `package.json`
 3. Commit: `release: <version>`
 4. Push branch and create PR to main
-5. Merge PR (merge commit, never squash)
-6. Create and push tag `v<version>`
+5. Wait for CI checks to pass
+6. Merge PR (merge commit, never squash)
+7. Create and push tag `v<version>`
 
 ### Notes
 
