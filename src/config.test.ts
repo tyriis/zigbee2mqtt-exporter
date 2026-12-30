@@ -61,4 +61,15 @@ describe('loadConfig', () => {
   it('rejects a non-positive SCRAPE_DEADLINE_MS', () => {
     expect(() => loadConfig({ SCRAPE_DEADLINE_MS: '0' })).toThrow(/SCRAPE_DEADLINE_MS/)
   })
+
+  it('accepts the largest SCRAPE_DEADLINE_MS Node timers can represent', () => {
+    expect(loadConfig({ SCRAPE_DEADLINE_MS: '2147483647' }).scrapeDeadlineMs).toBe(2147483647)
+  })
+
+  it('rejects a SCRAPE_DEADLINE_MS above the Node timer maximum', () => {
+    // Node clamps setTimeout delays above 2^31 - 1 to 1ms, so accepting
+    // this would turn every scrape into an immediate timeout.
+    expect(() => loadConfig({ SCRAPE_DEADLINE_MS: '2147483648' })).toThrow(/SCRAPE_DEADLINE_MS/)
+    expect(() => loadConfig({ SCRAPE_DEADLINE_MS: '3000000000' })).toThrow(/SCRAPE_DEADLINE_MS/)
+  })
 })

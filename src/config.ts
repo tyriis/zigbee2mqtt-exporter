@@ -7,6 +7,9 @@ export interface Config {
 const DEFAULT_PORT = 3000
 const DEFAULT_WS_URL = 'ws://127.0.0.1:8080/api'
 const DEFAULT_SCRAPE_DEADLINE_MS = 10000
+// Node timers store the delay in a signed 32-bit integer; a larger
+// setTimeout delay overflows and is clamped to 1ms instead of waiting.
+const MAX_SCRAPE_DEADLINE_MS = 2147483647
 
 const isUnset = (raw: string | undefined): boolean => raw === undefined || raw.trim() === ''
 
@@ -43,8 +46,10 @@ const readDeadlineMs = (raw: string | undefined): number => {
     return DEFAULT_SCRAPE_DEADLINE_MS
   }
   const deadlineMs = Number(String(raw).trim())
-  if (!Number.isInteger(deadlineMs) || deadlineMs <= 0) {
-    throw new Error(`Invalid SCRAPE_DEADLINE_MS "${String(raw)}": expected a positive integer`)
+  if (!Number.isInteger(deadlineMs) || deadlineMs <= 0 || deadlineMs > MAX_SCRAPE_DEADLINE_MS) {
+    throw new Error(
+      `Invalid SCRAPE_DEADLINE_MS "${String(raw)}": expected a positive integer no greater than ${MAX_SCRAPE_DEADLINE_MS}`
+    )
   }
   return deadlineMs
 }
