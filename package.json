@@ -45,7 +45,7 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "prettier": "3.10.3",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
